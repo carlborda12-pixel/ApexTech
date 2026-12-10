@@ -258,58 +258,70 @@ p + p{margin-top:14px}
 .services h3{font-size:19px;font-weight:700;line-height:1.25}
 .services p{color:#C8D1E2;font-size:16px;margin-top:4px}
 
-/* expedientes */
-.files{display:grid;gap:22px;perspective:1000px}
-.file{position:relative;padding-top:22px}
-.file summary{list-style:none;cursor:pointer;display:block}
-.file summary::-webkit-details-marker{display:none}
-.tab{
-  position:absolute;top:0;left:0;height:24px;padding:0 14px 0 12px;
-  background:var(--kraft);color:#2B2312;border-radius:7px 7px 0 0;
-  font-family:var(--mono);font-size:12px;font-weight:700;line-height:24px;
+/* expedientes: archivo digital clasificado */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filters button{
+  font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:6px;cursor:pointer;
+  background:rgba(6,13,31,.8);border:1px solid var(--line);color:var(--muted);transition:all .2s var(--ease);
 }
-.folder{
-  position:relative;overflow:hidden;
-  background:linear-gradient(180deg, #E6CD92, var(--kraft) 45%);
-  color:#2B2312;border-radius:0 12px 12px 12px;padding:18px 18px 16px;
-  box-shadow:0 18px 34px -18px rgba(0,0,0,.9);
-  transition:transform .25s var(--ease), box-shadow .25s;
-  transform-style:preserve-3d;
-}
-.folder::before{ /* reflejo holográfico */
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:linear-gradient(115deg, transparent 30%, rgba(31,229,255,.35), rgba(138,92,255,.3), rgba(57,255,140,.3), transparent 70%);
-  mix-blend-mode:soft-light;
-}
-.file:hover .folder{box-shadow:0 24px 44px -16px rgba(0,0,0,.9), 0 0 30px -6px rgba(57,255,140,.5)}
-.file:hover .folder::before{opacity:1}
-.folder h3{font-family:var(--display);font-size:32px;font-weight:900;letter-spacing:.01em;line-height:.95}
-.folder .kind{font-size:14px;margin-top:4px;color:#5A4B2A}
-.folder .open-hint{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:700;color:#3C3118}
-.folder .open-hint svg{width:16px;height:16px;transition:transform .3s var(--ease)}
-.file[open] .open-hint svg{transform:rotate(180deg)}
-.stamp{
-  position:absolute;bottom:14px;right:14px;
-  font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.08em;
-  padding:5px 8px;border:2px solid currentColor;border-radius:4px;transform:rotate(-8deg);
-}
-.stamp.uso{color:#0E7A3C}
-.stamp.dev{color:#B23A12}
-.stamp.proto{color:#3C3FA0}
-.anim .file:not(.in) .stamp{opacity:0;transform:rotate(-8deg) scale(2.6)}
-.anim .file.in .stamp{animation:slam .45s calc(var(--d,0s) + .55s) cubic-bezier(.3,1.6,.5,1) both}
-@keyframes slam{0%{opacity:0;transform:rotate(-20deg) scale(2.6)}70%{opacity:1;transform:rotate(-6deg) scale(.92)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
-.sheet{
-  background:var(--bone);color:#1B2436;margin:-6px 10px 0;padding:20px 18px 18px;border-radius:0 0 10px 10px;font-size:16px;
-  box-shadow:0 10px 24px -14px rgba(0,0,0,.9);
-  background-image:repeating-linear-gradient(transparent 0 27px, rgba(27,36,54,.08) 27px 28px);
-  transform-origin:top;animation:pull .45s var(--ease);
-}
-@keyframes pull{from{transform:translateY(-24px) rotateX(-40deg);opacity:0}}
-.sheet h4{font-family:var(--mono);font-size:12px;font-weight:700;color:#5B6680;margin-bottom:4px}
-.sheet p{margin-bottom:14px}
-.sheet ul{padding-left:18px}
-.sheet li + li{margin-top:4px}
+.filters button:hover{color:var(--bone);border-color:#3A5480}
+.filters button[aria-pressed="true"]{color:#03170A;background:var(--green);border-color:var(--green)}
+.filters b{font-weight:700;opacity:.7;margin-left:4px}
+.files-log{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin:0 0 18px;min-height:1.6em}
+.files-log::before{content:"> ";color:var(--violet)}
+.files{display:grid;gap:14px}
+.case{position:relative;border-radius:6px;background:rgba(7,15,34,.9);border:1px solid var(--line);--c:var(--green);
+  transition:border-color .3s, box-shadow .3s, opacity .3s, transform .3s var(--ease)}
+.case[data-estado="dev"]{--c:#FFB020}
+.case[data-estado="proto"]{--c:var(--violet)}
+.case::before{ /* franja de estado */
+  content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:4px;border-radius:6px 0 0 6px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.case.hide{display:none}
+.case summary{list-style:none;cursor:pointer;display:block;padding:16px 18px 14px 22px;position:relative;overflow:hidden;border-radius:6px}
+.case summary::-webkit-details-marker{display:none}
+.case summary::after{ /* tramado de documento clasificado */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(135deg, transparent 0 10px, rgba(237,230,214,.025) 10px 11px)}
+.case:hover,.case[open]{border-color:color-mix(in srgb, var(--c) 55%, var(--line))}
+.case:hover{box-shadow:0 0 30px -12px var(--c)}
+/* esquinas de mira que se cierran sobre la tarjeta */
+.crn{position:absolute;width:12px;height:12px;border:2px solid var(--c);opacity:0;transition:all .3s var(--ease);pointer-events:none;z-index:1}
+.crn.tl{top:-6px;left:-6px;border-right:0;border-bottom:0}
+.crn.tr{top:-6px;right:-6px;border-left:0;border-bottom:0}
+.crn.bl{bottom:-6px;left:-6px;border-right:0;border-top:0}
+.crn.br{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.case:hover .crn,.case[open] .crn,.case summary:focus-visible .crn{opacity:1}
+.case:hover .crn.tl,.case[open] .crn.tl{top:-3px;left:-3px}
+.case:hover .crn.tr,.case[open] .crn.tr{top:-3px;right:-3px}
+.case:hover .crn.bl,.case[open] .crn.bl{bottom:-3px;left:-3px}
+.case:hover .crn.br,.case[open] .crn.br{bottom:-3px;right:-3px}
+.case-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.st{display:inline-flex;align-items:center;gap:7px;color:var(--c);font-weight:700;letter-spacing:.04em}
+.st i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);animation:pulse 2s ease-in-out infinite}
+.case h3{font-family:var(--display);font-size:32px;font-weight:900;line-height:.95;letter-spacing:.01em}
+.case .kind{font-size:15px;color:var(--muted);margin-top:4px}
+.case-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--c)}
+.case-foot svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.case[open] .case-foot svg{transform:rotate(180deg)}
+.decl{height:2px;background:var(--line);margin:0 18px 0 22px;overflow:hidden;opacity:0}
+.decl i{display:block;height:100%;width:0;background:var(--c);box-shadow:0 0 8px var(--c)}
+.case.opening .decl{opacity:1}
+.case.opening .decl i{animation:declbar .55s linear forwards}
+@keyframes declbar{to{width:100%}}
+.case-body{padding:14px 18px 18px 22px;border-top:1px dashed var(--line);font-size:16px}
+.case-body h4{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--c);margin:4px 0 6px}
+.case-body h4::before{content:"// ";color:var(--muted)}
+.case-body p{color:#D3DBEA;margin-bottom:14px}
+.case-body ul{list-style:none;display:grid;gap:6px}
+.case-body li{display:flex;gap:10px;color:#D3DBEA}
+.case-body li::before{content:"[+]";font-family:var(--mono);font-size:13px;color:var(--c);flex:none;padding-top:2px}
+/* entrada al hacer scroll: la tarjeta se "imprime" de arriba abajo con una línea de escaneo */
+.anim .case[data-reveal]:not(.in){opacity:0;transform:translateY(16px)}
+.anim .case.in summary::before{
+  content:"";position:absolute;left:0;right:0;height:40%;top:-40%;pointer-events:none;z-index:1;
+  background:linear-gradient(transparent, color-mix(in srgb, var(--c) 30%, transparent), transparent);
+  animation:sweep 1s calc(var(--d,0s) + .2s) var(--ease) both}
+@keyframes sweep{to{top:110%}}
 
 /* cómo trabajamos: la línea se llena al bajar */
 .steps{list-style:none;position:relative;--p:0}
@@ -509,6 +521,43 @@ p + p{margin-top:14px}
   .hero{padding-top:64px}
   .tk{font-size:28px}
 }
+/* ===== textos centrados en todo el sitio ===== */
+main.wrap{text-align:center}
+.top{flex-direction:column;justify-content:center;gap:10px;padding-top:30px}
+.brand{text-align:center}
+.lead,.sub,.about p{margin-left:auto;margin-right:auto}
+h1{text-wrap:balance}
+h2::after{margin-left:auto;margin-right:auto}
+.term{text-align:left} /* la terminal queda alineada como una consola real */
+.founder{flex-direction:column;text-align:center}
+.services li{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 18px}
+.filters{justify-content:center}
+.case summary{text-align:center}
+.case-head,.case-foot{justify-content:center;gap:14px}
+.case-body{text-align:center}
+.case-body ul{justify-items:center}
+.case-body li{justify-content:center}
+.steps::before,.steps::after{display:none}
+.steps li{padding:0 0 34px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.steps .dot{position:relative;left:auto;top:auto;margin-bottom:12px}
+.steps li:not(:last-child)::after{content:"";width:2px;height:22px;margin-top:14px;background:var(--line);transition:background .4s}
+.steps li.on:not(:last-child)::after{background:var(--cyan)}
+.steps p{max-width:30em}
+.lab-head{flex-direction:column;justify-content:center;text-align:center}
+.q legend{text-align:center}
+.yn{justify-content:center}
+.score{justify-content:center}
+.result{text-align:center}
+.tips li{padding:11px 0}
+.tips li::before{position:static;display:inline-block;margin-right:8px;vertical-align:1px}
+.panel{text-align:center}
+.crack,.gen-out{text-align:center}
+.checks{justify-content:center}
+.checks li{justify-content:center}
+.answer ul{list-style-position:inside;margin-left:0}
+.msg{text-align:left}
+.fp{text-align:center}
+.foot{justify-content:center;flex-direction:column}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -631,7 +680,9 @@ p + p{margin-top:14px}
 
   <section id="proyectos" aria-labelledby="t-proy">
     <h2 id="t-proy" data-scramble data-reveal="blur">Expedientes</h2>
-    <p class="sub" data-reveal="blur">Algunos de los casos en los que trabajamos. Tocá una carpeta para ver qué incluye.</p>
+    <p class="sub" data-reveal="blur">Sistemas y apps que desarrollamos para negocios de la región. Tocá un expediente para desclasificarlo.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar expedientes"></div>
+    <p class="files-log" id="files-log" aria-live="polite"></p>
     <div class="files" id="files"></div>
   </section>
 
@@ -730,8 +781,8 @@ p + p{margin-top:14px}
              ejemplo Posadas: 5493764123456
    ========================================================= */
 const CONFIG = {
-  whatsapp:  "549376XXXXXXX",
-  instagram: "apextech",          // usuario sin @
+  whatsapp:  "5493765039030",
+  instagram: "apex_sec",          // usuario sin @
   email:     "hola@apextech.com"
 };
 
@@ -748,6 +799,48 @@ const PROYECTOS = [
     incluye: ["Gestión de pedidos y producción", "Avisos y tareas automáticas", "Asistente con inteligencia artificial", "Se instala como app en el celular"]
   },
   {
+    nombre: "48 HS",
+    rubro: "Turismo en Posadas",
+    estado: "uso",
+    resuelve: "Qué hacer en Posadas, dónde y cuándo, en un mapa y una agenda pensados para el celular. Desarrollado por ApexTech para Posadas Turismo.",
+    incluye: ["Agenda de actividades", "Mapa interactivo", "Turi, un asistente con IA que sugiere actividades", "Contactos de emergencia"]
+  },
+  {
+    nombre: "DermaSense",
+    rubro: "Salud y estética",
+    estado: "uso",
+    resuelve: "Una app que analiza la piel con inteligencia artificial, siempre acompañada por un profesional.",
+    incluye: ["Cuestionarios previos", "Análisis con la cámara", "Datos encriptados que solo ven el cliente y su profesional"]
+  },
+  {
+    nombre: "Nails Studio ML",
+    rubro: "Estética de uñas",
+    estado: "uso",
+    resuelve: "Un catálogo web para mostrar los diseños y que las clientas elijan antes de sacar turno.",
+    incluye: ["Catálogo de diseños", "Identidad visual", "Mejoras de seguridad y de uso"]
+  },
+  {
+    nombre: "Náutica Aire Libre",
+    rubro: "Venta de lanchas",
+    estado: "dev",
+    resuelve: "Las consultas de WhatsApp de todos los vendedores en una bandeja compartida, para que ningún cliente quede sin respuesta.",
+    incluye: ["Bandeja compartida de WhatsApp", "Consultas asignadas a cada vendedor", "Seguimiento de cada cliente", "Panel para el equipo de ventas"]
+  },
+  {
+    nombre: "RepLab",
+    rubro: "Entrenamiento personalizado",
+    estado: "dev",
+    resuelve: "El profe arma rutinas a medida y sigue a cada alumno a distancia; el alumno marca lo que hizo desde el celular.",
+    incluye: ["Rutinas personalizadas", "Progreso con medidas y fotos", "Alertas y mensajes", "Control de cuotas"]
+  },
+  {
+    nombre: "Repuestos Core OS",
+    rubro: "Repuestos de motos",
+    estado: "dev",
+    resuelve: "El stock y las ventas de un negocio de repuestos ordenados en un solo sistema, sin depender de planillas sueltas.",
+    incluye: ["Control de stock", "Ventas y pedidos", "Importar y exportar planillas de Excel"]
+  },
+  {
     nombre: "Ruta Sabia Core OS",
     rubro: "Gastronomía",
     estado: "proto",
@@ -755,46 +848,11 @@ const PROYECTOS = [
     incluye: ["Toma de pedidos", "Alertas a cocina", "Mapa interactivo del salón"]
   },
   {
-    nombre: "Asesorías Quiroz",
-    rubro: "Seguros",
-    estado: "dev",
-    resuelve: "Clientes, pólizas y cobranzas de una asesoría de seguros, ordenados y protegidos.",
-    incluye: ["Fichas de clientes", "Gestión de pólizas", "Cobranzas automáticas", "Controles de seguridad"]
-  },
-  {
-    nombre: "DermaSense",
-    rubro: "Salud y estética",
-    estado: "dev",
-    resuelve: "Una app que analiza la piel con inteligencia artificial, siempre acompañada por un profesional.",
-    incluye: ["Cuestionarios previos", "Análisis con la cámara", "Datos encriptados que solo ven el cliente y su profesional"]
-  },
-  {
-    nombre: "Motel Aromas",
-    rubro: "Hotelería",
-    estado: "proto",
-    resuelve: "Ver de un vistazo qué habitación está libre y cobrar todo desde el mismo lugar.",
-    incluye: ["Punto de venta y caja", "Mapa de habitaciones", "Catálogo de servicios"]
-  },
-  {
     nombre: "Bendita Pilar",
     rubro: "Comercio",
     estado: "proto",
     resuelve: "Pedidos y mercadería controlados sin depender de la memoria ni de una planilla.",
     incluye: ["Carga y seguimiento de pedidos", "Control de inventario"]
-  },
-  {
-    nombre: "48 HS",
-    rubro: "Turismo en Posadas",
-    estado: "dev",
-    resuelve: "Qué hacer en Posadas, dónde y cuándo, en un mapa y una agenda pensados para el celular.",
-    incluye: ["Agenda de actividades", "Mapa interactivo", "Contactos de emergencia"]
-  },
-  {
-    nombre: "Nails Studio ML",
-    rubro: "Estética de uñas",
-    estado: "dev",
-    resuelve: "Un catálogo web para mostrar los diseños y que las clientas elijan antes de sacar turno.",
-    incluye: ["Catálogo de diseños", "Identidad visual", "Mejoras de seguridad y de uso"]
   }
 ];
 
@@ -838,38 +896,56 @@ fill($("#tka"), CINTA_A); fill($("#tkb"), CINTA_B);
 /* expedientes */
 const ESTADOS = { uso: "EN USO", dev: "EN DESARROLLO", proto: "PROTOTIPO" };
 $("#files").innerHTML = PROYECTOS.map((p, i) => `
-  <details class="file" data-reveal="deal" style="--r:${i % 2 ? 7 : -7}deg;--d:${(i % 2) * .12}s">
+  <details class="case" data-estado="${p.estado}" data-reveal="case" style="--d:${(i % 2) * .12}s">
     <summary>
-      <span class="tab">EXP. ${String(i + 1).padStart(3, "0")}</span>
-      <div class="folder">
-        <span class="stamp ${p.estado}">${ESTADOS[p.estado]}</span>
-        <h3>${esc(p.nombre)}</h3>
-        <p class="kind">${esc(p.rubro)}</p>
-        <span class="open-hint"><span>Abrir expediente</span><svg aria-hidden="true"><use href="#i-down"/></svg></span>
-      </div>
+      <span class="crn tl"></span><span class="crn tr"></span><span class="crn bl"></span><span class="crn br"></span>
+      <div class="case-head"><span>EXP-${String(i + 1).padStart(3, "0")}</span><span class="st"><i></i>${ESTADOS[p.estado]}</span></div>
+      <h3>${esc(p.nombre)}</h3>
+      <p class="kind">${esc(p.rubro)}</p>
+      <div class="case-foot"><span class="hint">Abrir expediente</span><svg aria-hidden="true"><use href="#i-down"/></svg></div>
     </summary>
-    <div class="sheet">
-      <h4>Qué resuelve</h4>
-      <p>${esc(p.resuelve)}</p>
-      <h4>Qué incluye</h4>
-      <ul>${p.incluye.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="decl" aria-hidden="true"><i></i></div>
+    <div class="case-body">
+      <h4>qué resuelve</h4>
+      <p data-dec>${esc(p.resuelve)}</p>
+      <h4>qué incluye</h4>
+      <ul>${p.incluye.map(x => `<li><span data-dec>${esc(x)}</span></li>`).join("")}</ul>
     </div>
   </details>`).join("");
-$$(".file").forEach(d => d.addEventListener("toggle", () => {
-  d.querySelector(".open-hint span").textContent = d.open ? "Cerrar expediente" : "Abrir expediente";
-}));
-/* inclinación 3D de las carpetas con el mouse */
-if (ANIM && matchMedia("(hover:hover)").matches) {
-  $$(".file").forEach(f => {
-    const folder = f.querySelector(".folder");
-    f.addEventListener("pointermove", e => {
-      const r = folder.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      folder.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(10px)`;
-    });
-    f.addEventListener("pointerleave", () => folder.style.transform = "");
+
+/* al abrir: barra de "desclasificando" y el texto se descifra */
+$$(".case").forEach(d => d.addEventListener("toggle", () => {
+  const hint = d.querySelector(".hint");
+  if (!d.open) { hint.textContent = "Abrir expediente"; d.classList.remove("opening"); return; }
+  if (!ANIM) { hint.textContent = "Cerrar expediente"; return; }
+  hint.textContent = "Desclasificando…";
+  d.classList.remove("opening"); void d.offsetWidth; d.classList.add("opening");
+  d.querySelectorAll("[data-dec]").forEach((el, i) => {
+    if (!el.dataset.prep) { prepScramble(el); el.dataset.prep = "1"; }
+    scramble(el, 120 + i * 90, 9);
   });
+  setTimeout(() => { if (d.open) hint.textContent = "Cerrar expediente"; }, 700);
+}));
+
+/* filtros por estado */
+const FILTROS = [["todos", "Todos"], ["uso", "En uso"], ["dev", "En desarrollo"], ["proto", "Prototipo"]];
+const contar = k => k === "todos" ? PROYECTOS.length : PROYECTOS.filter(p => p.estado === k).length;
+$("#filters").innerHTML = FILTROS.filter(([k]) => contar(k) > 0)
+  .map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${k === "todos"}">${t}<b>${contar(k)}</b></button>`).join("");
+function logFiles(k){
+  const n = contar(k), el = $("#files-log");
+  const msg = k === "todos" ? `${n} expedientes en el archivo` : `filtro: ${ESTADOS[k].toLowerCase()}, ${n} ${n === 1 ? "resultado" : "resultados"}`;
+  if (!ANIM) { el.textContent = msg; return; }
+  let i = 0; clearInterval(logFiles.t);
+  logFiles.t = setInterval(() => { el.textContent = msg.slice(0, ++i); if (i >= msg.length) clearInterval(logFiles.t); }, 18);
 }
+$$("#filters button").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.f;
+  $$("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $$(".case").forEach(c => c.classList.toggle("hide", k !== "todos" && c.dataset.estado !== k));
+  logFiles(k);
+}));
+logFiles("todos");
 
 /* descifrado de títulos */
 const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&@<>/*+=";
